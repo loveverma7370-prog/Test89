@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCC Computer Fundamentals Test</title>
+<style>
+:root{--bg:#eef0fb;--card:#fff;--ink:#1b1d3a;--mute:#61647f;--line:#d5d8ee;--acc:#4338ca;--on:#fff;--soft:#e8e7ff;--ok:#137a43;--okbg:#def5e7;--bad:#bd2f3f;--badbg:#fce6e9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10111f;--card:#1a1c31;--ink:#ecedff;--mute:#a4a7c4;--line:#33365a;--acc:#a5a0ff;--on:#15123d;--soft:#2a2955;--ok:#5ad992;--okbg:#153523;--bad:#ff8b97;--badbg:#3d1a22;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;padding:18px 14px 40px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:600px;margin:auto}h1{margin:0 0 8px;font-size:1.7rem;line-height:1.15}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin-top:10px}.opt.sel{border-color:var(--acc);background:var(--soft);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid button{padding:7px 0;font-size:.85rem}
+.grid .done{background:var(--soft)}.grid .cur{border:2.5px solid var(--acc)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.big{font-size:3.2rem;font-weight:800;color:var(--acc)}.mute{color:var(--mute)}
+.a{margin-top:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line)}.a.ok{background:var(--okbg);border-color:var(--ok)}.a.bad{background:var(--badbg);border-color:var(--bad)}
+</style></head><body><main id="app"></main>
+<script>
+// Each item: question, correct answer, then three wrong answers
+const Q=[
+["Data processed by a computer gives what?","Information","Hardware","Software","A program"],
+["Data is the collection of:","Fact and figure","Input and output","Bits and bytes","Hardware and software"],
+["In the definition of data, “figure” means:","Diagram","Number","Alphabet","Symbol"],
+["In the full form of COMPUTER, the letter R stands for:","Research","Reliable","Run","Read"],
+["1 Byte is equal to:","8 bits","4 bits","2 bits","16 bits"],
+["Which feature means a computer works on its own once started?","Automatic","Diligence","Versatility","Storage"],
+["Analog computers work on:","Continuous data","Binary 0 and 1 only","Printed text only","Only words"],
+["Digital computers use which number system?","Binary","Decimal only","Octal only","Roman"],
+["Which is an example of a hybrid computer?","ECG machine","Desktop PC","Thermometer","Mainframe"],
+["A thermometer is an example of:","Analog computer","Digital computer","Hybrid computer","Supercomputer"],
+["A microcomputer can be used by how many users at a time?","One","Two","Hundreds","Thousands"],
+["Which computer is a multi-user system used to control machines in a factory?","Minicomputer","Microcomputer","Tablet PC","PDA"],
+["Banks, airlines and railway reservation commonly use:","Mainframe computers","Notebook computers","PDAs","Analog computers"],
+["The fastest and largest computer is the:","Supercomputer","Minicomputer","Microcomputer","Mainframe"],
+["India’s first supercomputer was:","PARAM 8000","CRAY-1","UNIVAC I","EDSAC"],
+["World’s first supercomputer, built in 1975, was:","CRAY-1","PARAM 8000","ENIAC","Mark-I"],
+["PARAM 8000 was developed in 1991 by:","Vijay P. Bhatkar","Seymour Cray","Charles Babbage","Howard Aiken"],
+["The physical parts of a computer are called:","Hardware","Software","Firmware","Program"],
+["Data stored permanently and only read in a chip is:","ROM","RAM","Cache","Register"],
+["MS Word is an example of:","Application software","System software","Hardware","Language translator"],
+["The first mechanical adding machine was invented in 1642 by:","Blaise Pascal","Charles Babbage","John Atanasoff","Jack Kilby"],
+["Who is called the father of the computer?","Charles Babbage","Blaise Pascal","Douglas Engelbart","John von Neumann"],
+["Mark-I was built by Harvard University together with:","IBM","Apple","Intel","Microsoft"],
+["The first automatic electronic digital computer, ABC, was developed by:","John Atanasoff and Clifford Berry","Eckert and Mauchly","Maurice Wilkes","Seymour Cray"],
+["ENIAC used about how many vacuum tubes?","17,000","3,000","700","1,500"],
+["EDVAC is known for the idea of:","Stored program","Punch cards","Touch screen","Laser printing"],
+["First generation computers (1942–55) used:","Vacuum tubes","Transistors","Integrated circuits","ULSIC"],
+["The transistor was invented in 1947 by:","Bardeen, Shockley and Brattain","Eckert and Mauchly","Kilby and Noyce","Babbage and Pascal"],
+["The IC (chip) was invented in 1958 by:","Jack Kilby","John Bardeen","Walter Brattain","William Shockley"],
+["Which technology belongs to the fourth generation (1975–89)?","LSIC","Vacuum tube","Transistor","ULSIC"],
+["Laptops and palmtops belong to which generation?","Fifth","First","Second","Third"],
+["The brain of the computer is the:","CPU","Monitor","Keyboard","SMPS"],
+["The CPU is made up of the memory plus:","Control unit and ALU","Printer and scanner","Mouse and keyboard","Fan and SMPS"],
+["The mouse was invented in 1963 by:","Douglas Engelbart","Christopher Sholes","Vijay Bhatkar","Gordon Moore"],
+["Which device reads magnetic ink on bank cheques?","MICR","OCR","Light pen","Joystick"],
+["Which printer is an impact printer?","Dot matrix","Inkjet","Laser","Plotter"],
+["Which output device draws maps and blueprints?","Plotter","Scanner","Microphone","Trackball"],
+["RAM is which type of memory?","Volatile (temporary)","Permanent","Read only","Optical"],
+["Cache memory sits between:","CPU and RAM","Hard disk and CD","Keyboard and mouse","Monitor and printer"],
+["A standard floppy disk has a capacity of:","1.44 MB","700 MB","4.7 GB","1 TB"]
+];
+const app=document.getElementById('app'),N=Q.length;
+let order,opts,pick,i,t0,timer,took,asking;
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const clock=()=>{const s=(Date.now()-t0)/1000|0;return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+const $=id=>document.getElementById(id);
+function home(){app.innerHTML=`<div class="card"><h1>CCC Computer Fundamentals Test</h1><p>${N} questions, har ek 1 mark. Jawab test submit karne ke baad dikhenge.</p><button class="main" id="go">Test shuru karein</button></div>`;$('go').onclick=start}
+function start(){order=mix(Q);opts=order.map(q=>mix(q.slice(1)));pick=Array(N).fill(null);i=0;asking=false;t0=Date.now();clearInterval(timer);timer=setInterval(()=>{if($('time'))$('time').textContent=clock()},1000);show()}
+function show(){
+const q=order[i],done=pick.filter(x=>x!==null).length;
+app.innerHTML=`<div class="row"><b>Question ${i+1} / ${N}</b><span>Time <b id="time">${clock()}</b></span></div><div class="bar"><i style="width:${done/N*100}%"></i></div>
+<div class="card" style="margin-top:12px"><b>${q[0]}</b>${opts[i].map((o,k)=>`<button class="opt${pick[i]===o?' sel':''}" data-o="${k}">${'ABCD'[k]}. ${o}</button>`).join('')}</div>
+<div class="row"><button id="p" ${i?'':'disabled'}>Previous</button><button class="main" id="n" ${i<N-1?'':'disabled'}>Next</button></div>
+<div class="card"><p class="mute" style="margin-top:0">${done} answered, ${N-done} baaki</p><div class="grid">${order.map((_,k)=>`<button data-g="${k}" class="${pick[k]!==null?'done':''} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div>
+<div class="row"><span>${asking?`${N-done} question khali hain. Pakka submit karein?`:''}</span><button class="main" id="s">${asking?'Haan, submit karein':'Submit test'}</button></div></div>`;
+app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{pick[i]=opts[i][b.dataset.o];asking=false;show()});
+app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{i=+b.dataset.g;show()});
+$('p').onclick=()=>{i--;show()};$('n').onclick=()=>{i++;show()};
+$('s').onclick=()=>{if(!asking&&done<N){asking=true;show()}else{clearInterval(timer);took=clock();result('all');scrollTo(0,0)}}}
+function result(f){
+const state=k=>pick[k]===null?'skip':pick[k]===order[k][1]?'right':'wrong';
+const c={all:N,right:0,wrong:0,skip:0};order.forEach((_,k)=>c[state(k)]++);
+const pct=Math.round(c.right/N*100),names={all:'Sabhi',right:'Sahi',wrong:'Galat',skip:'Chhode'};
+app.innerHTML=`<div class="card" style="text-align:center"><h1>Aapka result</h1><div class="big">${c.right} / ${N}</div><p><b>${pct}%</b>. ${pct>=80?'Bahut badhiya!':pct>=50?'Achha hai, thoda aur revise karein.':'Notes dobara padh kar try karein.'}</p><p class="mute">Sahi ${c.right}, galat ${c.wrong}, chhode ${c.skip}. Time ${took}</p><button class="main" id="again">Dobara test dein</button></div>
+<div class="row">${Object.keys(names).map(x=>`<button data-f="${x}" class="${x===f?'main':''}">${names[x]} (${c[x]})</button>`).join('')}</div>`+
+order.map((q,k)=>f!=='all'&&state(k)!==f?'':`<div class="card"><b>${k+1}. ${q[0]}</b>${opts[k].map(o=>{const ok=o===q[1],mine=o===pick[k];return `<div class="a${ok?' ok':mine?' bad':''}">${o}${ok?(mine?' ✓ Aapka sahi jawab':' ✓ Sahi jawab'):mine?' ✗ Aapka jawab':''}</div>`}).join('')}${pick[k]===null?'<p class="mute">Aapne jawab nahi diya.</p>':''}</div>`).join('');
+$('again').onclick=()=>{start();scrollTo(0,0)};
+app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>result(b.dataset.f))}
+home();
+</script></body></html>
